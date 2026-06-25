@@ -1,54 +1,44 @@
 @echo off
 chcp 65001 >nul
-title Push lên GitHub — sachbanhang
-color 0A
+title Push GitHub
+color 0B
 
 echo.
-echo ============================================
-echo  PUSH CODE LEN GITHUB
-echo  Repo: hoanglo123/sachbanhang
-echo ============================================
+echo  Dang chuan bi push len GitHub...
+echo  Repo: github.com/hoanglo123/sachbanhang
 echo.
 
 cd /d "d:\NHÀ TÔI"
 
-echo [1/3] Kiem tra git...
-git status
+:: Dung wincred de mo browser login
+git config --local credential.helper wincred
+
+:: Add va commit neu co file moi
+git add -A >nul 2>&1
+git commit -m "Update" >nul 2>&1
+
+echo  Dang push... (Trinh duyet se tu mo de ban dang nhap)
 echo.
 
-echo [2/3] Them file moi (neu co)...
-git add -A
-git commit -m "Update website" 2>nul || echo (Khong co file moi de commit)
-echo.
+git push origin main
 
-echo [3/3] Dang push len GitHub...
-echo.
-echo >>> Trinh duyet se mo de xac thuc tai khoan hoanglo123
-echo >>> Dang nhap GitHub roi bam "Authorize" la xong!
-echo.
-
-git push -u origin main
-
-echo.
 if %ERRORLEVEL% EQU 0 (
     color 0A
-    echo ============================================
-    echo  THANH CONG! Website da len GitHub!
-    echo  https://github.com/hoanglo123/sachbanhang
-    echo ============================================
     echo.
-    echo Bat GitHub Pages tai:
-    echo Settings ^> Pages ^> Branch: main ^> Save
+    echo  *** THANH CONG ***
+    echo  Website da len: github.com/hoanglo123/sachbanhang
     echo.
-    start "" "https://github.com/hoanglo123/sachbanhang"
+    echo  Bat GitHub Pages (xem website truc tiep):
+    echo  Vao repo > Settings > Pages > Branch main > Save
+    echo.
+    start "" "https://github.com/hoanglo123/sachbanhang/settings/pages"
 ) else (
     color 0C
-    echo ============================================
-    echo  CO LOI! Kiem tra lai:
-    echo  - Da dang nhap dung tai khoan hoanglo123?
-    echo  - Repo sachbanhang da duoc tao chua?
-    echo ============================================
+    echo.
+    echo  Loi: Dang nhap GitHub bang tai khoan hoanglo123
+    echo  Chay lai file nay sau khi dang nhap.
+    echo.
+    start "" "https://github.com/login"
 )
 
-echo.
 pause
